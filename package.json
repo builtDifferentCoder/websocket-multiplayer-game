@@ -1,0 +1,16 @@
+{
+  "name": "multi-player-game-with-web-socket",
+  "version": "1.0.0",
+  "description": "1. Connect to the server, we are gonna get the response as a json of course \r 2. join method\r 3. play method\r 4. broadcast state->what has happened till now\r the players send individual state but we are using server authortative model means only server will calculate the state\r 5. Create method",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "websocket": "^1.0.35"
+  }
+}

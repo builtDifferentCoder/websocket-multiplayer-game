@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Ball game</h1>
+    <button id="btnCreate">New Game</button>
+    <script>
+        let clientId=null
+        let ws=new WebSocket("http://localhost:2000")
+        //html elements
+        const btnCreate=document.getElementById("btnCreate")
+        //writing evens
+        btnCreate.addEventListener("click",(e)=>{
+            const payload={
+                method:"create",
+                clientId:clientId
+            }
+            ws.send(JSON.stringify(payload))
+        })
+        ws.onmessage=(message)=>{
+            const response=JSON.parse(message.data)
+            if(response.method==="connect"){
+                clientId=response.clientId
+            }
+            //create method
+            if(response.method==="create"){
+                clientId=response.clientId
+                console.log("game created ")
+            }
+        }
+    </script>
+</body>
+</html>
